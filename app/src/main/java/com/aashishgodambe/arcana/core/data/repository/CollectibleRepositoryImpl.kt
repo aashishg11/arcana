@@ -22,9 +22,12 @@ import com.aashishgodambe.arcana.core.domain.model.Collectible
 import com.aashishgodambe.arcana.core.domain.model.FunkoPop
 import com.aashishgodambe.arcana.core.domain.model.PortfolioPoint
 import com.aashishgodambe.arcana.core.domain.model.ValueSnapshot
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.LocalDate
 import javax.inject.Inject
@@ -61,14 +64,12 @@ class CollectibleRepositoryImpl @Inject constructor(
         valueSnapshotDao.observeForCollectible(localId).map { rows -> rows.map { it.toDomain() } }
 
     override fun observePortfolioSeries(): Flow<List<PortfolioPoint>> =
-        valueSnapshotDao.observePortfolioSeries().map { rows ->
-            rows.map { PortfolioPoint(at = it.at, totalValueCents = it.totalValueCents) }
-        }
+        valueSnapshotDao.observeSnapshotPoints()
+            .map { rows -> AsOfValueSeries.portfolio(rows) }
+            .flowOn(Dispatchers.Default)
 
     override suspend fun listValueSeries(): Map<String, List<PortfolioPoint>> =
-        valueSnapshotDao.listValueSeries()
-            .groupBy({ it.name }) { PortfolioPoint(at = it.at, totalValueCents = it.totalValueCents) }
-            .mapValues { (_, points) -> points.sortedBy { it.at } }
+        withContext(Dispatchers.Default) { AsOfValueSeries.perList(valueSnapshotDao.observeSnapshotPoints().first()) }
 
     override suspend fun latestSnapshot(localId: Long): ValueSnapshot? =
         valueSnapshotDao.latestForCollectible(localId)?.toDomain()
