@@ -18,13 +18,13 @@ model). Measured on the Pixel 10 Pro XL (`57130DLCQ000ZJ`).*
 | Semantic retrieval | **top-1** | **6/13 (46%)** | 13 |
 | Semantic retrieval | **top-k (k=5)** | **10/13 (77%)** | 13 |
 | Cascade — OCR Pop-number | exact | **23/37 (62%)** | 37 |
-| Cascade — on-device identity resolve (owned) | correct + on-device | **9/28 (32%)** | 28 |
-| Cascade — cloud identity resolve (unowned) | correct via cloud | **4/4 (100%)** | 4 |
+| Cascade — on-device identity resolve (owned) | correct + on-device | **14/34 (41%)** | 34 |
+| Cascade — cloud identity resolve (unowned) | correct via cloud | **3/3 (100%)** | 3 |
 | **Bugs found + fixed by the harness** | | **3** | |
 
 The one-line story: **structured retrieval is exact, router intent is near-perfect on real queries,
 on-device semantic search has good recall but weak top-1 precision, and the on-device cascade reads the Pop
-number ~62% of the time but resolves a full owned identity only ~32%** — the gap and the failures are all
+number ~62% of the time but resolves a full owned identity only ~41%** — the gap and the failures are all
 measured, not guessed. The harness also caught three real, user-facing bugs while being built.
 
 ---
@@ -135,7 +135,7 @@ The five-week methodology: predict before measuring, then grade. The misses were
 | Router ≥ 34/37; misses = **exactly the 3 adversarial baits** | 34/37 pre-fix; misses = **2 baits + 1 real bug** (`any others?`); `Blade Runner` passed | **Right on the count, wrong on composition** — missed a real bug, over-predicted a bait failure |
 | Structured **18/18** exact | **17/18** pre-fix — found the `how many items` → 0 bug | **Wrong** — didn't foresee the bug; 18/18 only after fixing it |
 | Semantic **top-1 ≥ 9/13, top-k ≥ 11/13** | **top-1 6/13, top-k 10/13** | **Wrong, too optimistic on both** — I overestimated a 300M on-device embedder; the epithet failures I did anticipate |
-| Cascade clean-OCR ~85%, all-OCR ~55–65%, on-device resolve ~55–65% | clean **69%**, all **62%**, resolve **32%** | **All-OCR right; clean-OCR and resolve too optimistic** — I didn't foresee the corroboration gate (number read ≠ identity resolved) or that Funko's grey corner numbers defeat ML Kit outright |
+| Cascade clean-OCR ~85%, all-OCR ~55–65%, on-device resolve ~55–65% | clean **69%**, all **62%**, resolve **41%** | **All-OCR right; clean-OCR and resolve too optimistic** — I didn't foresee the corroboration gate (number read ≠ identity resolved) or that Funko's grey corner numbers defeat ML Kit outright |
 
 Four predictions, four at least partly wrong — and each miss taught something (three bugs, the on-device
 semantic ceiling, and the OCR-vs-resolve gap). That's the point of pre-registering.
@@ -148,22 +148,27 @@ The full [`CaptureCascade`](app/src/main/java/com/aashishgodambe/arcana/core/ai/
 (real ML Kit OCR + catalog chain) over the labeled photo fixtures (`CascadeAccuracyEvalTest`). **Not
 reproducible from a clean checkout** — needs the private box photos (gitignored); the committed manifest holds
 the labels. Segmentation and Nano *describe* are disabled (both off the identification path); owned photos run
-local-only, the 4 distinct unowned items each get one paced, deduped cloud call.
+local-only, the 3 distinct unowned items each get one paced, deduped cloud call.
 
-**Fixture set:** 16 items — 14 owned + 2 unowned (Baby Freddy #164, Snoopy #1553) — across 37 photos, with 3
+**Fixture set:** 16 items — 13 owned + 3 unowned (Aang with Armor #406, Baby Freddy #164, Snoopy #1553) — across 37 photos, with 3
 multi-angle sequences (Freddy #161, Halloween Wanda #715, Captain America #817) spanning the failure modes.
 
 | Metric | Result |
 |---|---|
 | OCR Pop-number (all) | **23/37 (62%)** |
 | OCR Pop-number (clean shots) | 11/16 (69%) |
-| **On-device identity resolve (owned)** | **9/28 (32%)** |
-| Cloud identity resolve (unowned) | **4/4 (100%)** (4 cloud calls) |
+| **On-device identity resolve (owned)** | **14/34 (41%)** |
+| Cloud identity resolve (unowned) | **3/3 (100%)** |
 | Per-mode OCR | clean 69% · angle 80% · topdown 75% · glare 67% · hand 67% · barcode 25% · backlight 0% |
+
+> **Corrected 2026-12-10.** The six Freddy Funko #32 photos were labeled unowned, but the collection holds that
+> pop: HobbyDB lists it as plain "Freddy Funko" #32, with no "Popeye" in its name or series. Fixing the labels
+> moved the on-device row from 9/28 (32%) to 14/34 (41%), confirmed by an on-device rerun. The cloud row went from
+> 4/4 to 3/3 by dropping that item from the original run; no cloud calls were repeated. OCR numbers are unchanged.
 
 ### The finding: reading the number ≠ resolving the identity
 
-OCR reads the Pop number **62%** of the time, but a full owned identity resolves only **32%**. The gap is the
+OCR reads the Pop number **62%** of the time, but a full owned identity resolves only **41%**. The gap is the
 **confidence gate**: `LocalCollectionCatalogProvider` matches on the Pop number *plus* corroborating
 franchise/character, so a degraded shot that reads `161` but loses the franchise text doesn't clear the gate —
 number right, identity unconfirmed. This is the honest on-device ceiling, and it's *why* the cascade escalates

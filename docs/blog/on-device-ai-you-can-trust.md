@@ -72,12 +72,12 @@ The results, unflattering where the hardware is:
 | Structured retrieval (counts, values) | **18/18** exact, to the dollar |
 | On-device semantic search (top-1 / top-k) | **46% / 77%** |
 | Photo cascade — reads the number | **62%** |
-| Photo cascade — resolves full identity | **32%** |
-| Cloud escalation | **4/4** |
+| Photo cascade — resolves full identity | **41%** |
+| Cloud escalation | **3/3** |
 
 The harness earned its cost by **catching three real, user-facing bugs that green unit tests and hands-on use had both missed** — a follow-up question that silently misrouted, a "how many items?" that returned 0, and a box parser that let an edition size (`2300 PCS`) beat the actual catalog number — each fixed with a measured before/after delta.
 
-And it produced the single most useful finding in the project: **reading the number is not the same as resolving the identity.** The cascade reads a photo's catalog number 62% of the time but confirms a full owned identity only 32%, because a match needs the number *plus* corroborating franchise/character to clear the confidence gate — and a degraded shot reads `161` but loses the franchise text. I would have quoted 62% as "identification accuracy" and been wrong. The eval forced the distinction, and that distinction is *why* the app escalates to the cloud at all. When the owner asked whether the low scores were just bad photos ("I shot them at night"), I didn't reassure — I measured the luminance of all 30 photos and grouped by pass/fail. The failures were *brighter* on average than the passes (126 vs 109 on a 0–255 scale). Low light ruled out; the real limits are contrast, geometry, and clutter. A number beats a reassurance.
+And it produced the single most useful finding in the project: **reading the number is not the same as resolving the identity.** The cascade reads a photo's catalog number 62% of the time but confirms a full owned identity only 41%, because a match needs the number *plus* corroborating franchise/character to clear the confidence gate — and a degraded shot reads `161` but loses the franchise text. I would have quoted 62% as "identification accuracy" and been wrong. The eval forced the distinction, and that distinction is *why* the app escalates to the cloud at all. When the owner asked whether the low scores were just bad photos ("I shot them at night"), I didn't reassure — I measured the luminance of all 30 photos and grouped by pass/fail. The failures were *brighter* on average than the passes (126 vs 109 on a 0–255 scale). Low light ruled out; the real limits are contrast, geometry, and clutter. A number beats a reassurance.
 
 ## Act III — The three "no"s
 

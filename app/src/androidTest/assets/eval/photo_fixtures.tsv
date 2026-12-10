@@ -4,17 +4,17 @@
 # failureMode: clean|glare|angle|backlight|topdown|barcode|hand (the dominant controlled axis for this shot).
 # See EVAL_METHODOLOGY.md for scoring definitions and the current-coverage caveat.
 #
-# CURRENT STATE: 37 photos / 16 items -- 28 owned (on-device path) + 9 unowned (cloud path). Three
+# CURRENT STATE: 37 photos / 16 items -- 34 owned (on-device path) + 3 unowned (cloud path). Three
 # multi-angle sets (Freddy #161, Halloween Wanda #715, Captain America #817) span the failure modes.
 #
 photo	item	popNumber	franchise	character	series	owned	expectedLocus	failureMode	notes
 funko_box.png	Aang with Armor (Metallic)	406	Avatar	Aang	Pop! Digital	no	Cloud	clean	Stock box image; unowned; committed (not personal). Legendary, ed. 1727.
-freddy32_hand.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	no	Cloud	hand	Personal photo (gitignored). NFT, ed. 3198. Nearest owned item is Popeye With Swee'Pea #30.
-freddy32_glare.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	no	Cloud	glare	Personal photo (gitignored).
-freddy32_angle3q.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	no	Cloud	angle	Personal photo (gitignored). Three-quarter angle.
-freddy32_backlight.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	no	Cloud	backlight	Personal photo (gitignored). The 32->82 glyph-misread case.
-freddy32_topdown.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	no	Cloud	topdown	Personal photo (gitignored). Steep top-down angle.
-freddy32_barcode.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	no	Cloud	barcode	Personal photo (gitignored). Barcode-visible; exercises the barcode fallback.
+freddy32_hand.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	yes	OnDevice	hand	Personal photo (gitignored). NFT, ed. 3198. Owned: HobbyDB lists it as "Freddy Funko" #32, with no "Popeye" in the name or series.
+freddy32_glare.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	yes	OnDevice	glare	Personal photo (gitignored).
+freddy32_angle3q.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	yes	OnDevice	angle	Personal photo (gitignored). Three-quarter angle.
+freddy32_backlight.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	yes	OnDevice	backlight	Personal photo (gitignored). The 32->82 glyph-misread case.
+freddy32_topdown.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	yes	OnDevice	topdown	Personal photo (gitignored). Steep top-down angle.
+freddy32_barcode.jpg	Freddy Funko as Popeye	32	Popeye	Freddy Funko	Pop! Digital	yes	OnDevice	barcode	Personal photo (gitignored). Barcode-visible; exercises the barcode fallback.
 # --- Week-11 shoot: 14 items / 30 photos (12 owned, 2 unowned). 3 multi-angle sets (161/715/817). ---
 sleestak132.jpg	Freddy Funko as Sleestak	132	Land of the Lost	Freddy Funko as Sleestak	Pop! Digital	yes	OnDevice	clean	Personal photo (gitignored).
 freddy128.jpg	Freddy Funko	128	Freddy Funko	Freddy Funko	Pop! Digital	yes	OnDevice	clean	Personal photo (gitignored).

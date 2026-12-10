@@ -112,6 +112,10 @@ labeled **"N too small for this cell"** and not given a percentage.
 
 ### Current coverage vs. the gap (photo suite)
 
+> **Corrected 2026-12-10:** this pre-shoot section wrongly treated `Freddy Funko as Popeye #32` as unowned. The
+> collection holds it as plain "Freddy Funko" #32. Current coverage is 34 owned + 3 unowned photos; see
+> [EVAL_RESULTS.md](EVAL_RESULTS.md) §8. The original text is kept below.
+
 The existing committed fixtures are **7 photos of 2 items**, and **both items are unowned**
 (`Aang #406` is a stock image; `Freddy Funko as Popeye #32` is not in the collection — the nearest
 owned item is `Popeye With Swee'Pea #30`). Consequences, stated up front:

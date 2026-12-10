@@ -136,7 +136,7 @@ The benchmark above answers *how fast*. The other half of an honest measurement 
 | Structured retrieval | counts/totals vs. *independently*-derived ground truth | **18/18** exact — "how many Marvel?" → 100, to the dollar |
 | Semantic retrieval | right item at rank 1 / in top-5 | **46% / 77%** over 13 fuzzy queries |
 | Cascade — OCR | reads the box's Pop number | **23/37 (62%)** over 37 real box photos |
-| Cascade — identify | resolves a full owned identity on-device | **9/28 (32%)**; unowned → cloud **4/4** |
+| Cascade — identify | resolves a full owned identity on-device | **14/34 (41%)**; unowned → cloud **3/3** |
 
 **The value is in the honesty.** The numbers are unflattering exactly where the hardware is: on-device semantic search has good recall but weak top-1 precision (it can't resolve "web slinger" → Spider-Man), and the cascade reads a Pop number far more often than it resolves a full identity — because Funko's low-contrast grey corner numbers defeat ML Kit OCR outright (**0/7** on one box), and resolution needs the franchise/character corroboration the number alone can't give. Both are *why the pipelines are hybrid* — semantic **+** SQL, on-device **+** cloud.
 

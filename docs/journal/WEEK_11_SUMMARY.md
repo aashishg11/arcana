@@ -4,6 +4,10 @@ Status: **complete.** The **accuracy eval harness** is built, measured, and comm
 finishes the project's measurement story. Everything before this measured **how fast**; this measures **how
 right**. No feature work: the app was already feature-complete (8/8 `ai-samples`) at Week 10.
 
+> **Corrected 2026-12-10:** six Freddy Funko #32 photos were mislabeled as unowned. On-device resolve is **14/34
+> (41%)**, not 9/28 (32%), and cloud is **3/3**, not 4/4. The text below keeps the numbers as first reported; see
+> [EVAL_RESULTS.md](../../EVAL_RESULTS.md) §8.
+
 **The headline:** *Arcana now ships an accuracy eval beside the latency benchmark — labeled fixtures, a
 runner, a scorer, a committed results table. Router intent is **34/34** on real queries; structured counts
 are **18/18 exact** (independently derived, to the dollar); on-device semantic search is **top-1 46% / top-k
