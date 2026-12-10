@@ -118,6 +118,9 @@ dependencies {
     // while a product-framed Prompt API request passes safety AND extracts identity + Pop number on-device.
     implementation(libs.mlkit.genai.prompt)
 
+    // --- On-device AI (ML Kit GenAI Embedding — AICore-provided Embedding Gemma; alpha, probe only) ---
+    implementation(libs.mlkit.genai.embedding)
+
     // --- On-device ML (ML Kit Vision — cascade deterministic stages: OCR, segmentation) ---
     implementation(libs.mlkit.text.recognition)   // Latin, bundled model (offline, no download)
     implementation(libs.mlkit.subject.segmentation) // subject mask; model downloaded on first use

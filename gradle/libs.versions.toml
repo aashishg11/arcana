@@ -25,6 +25,7 @@ firebaseAiOndevice = "16.0.0-beta03"
 mlkitGenaiSummarization = "1.0.0-beta1"
 mlkitGenaiRewriting = "1.0.0-beta1"
 mlkitGenaiPrompt = "1.0.0-beta2"
+mlkitGenaiEmbedding = "1.0.0-alpha1"
 mlkitTextRecognition = "16.0.1"
 mlkitSubjectSegmentation = "16.0.0-beta1"
 mlkitBarcodeScanning = "17.3.0"
@@ -62,6 +63,7 @@ firebase-appcheck-debug = { group = "com.google.firebase", name = "firebase-appc
 mlkit-genai-summarization = { group = "com.google.mlkit", name = "genai-summarization", version.ref = "mlkitGenaiSummarization" }
 mlkit-genai-rewriting = { group = "com.google.mlkit", name = "genai-rewriting", version.ref = "mlkitGenaiRewriting" }
 mlkit-genai-prompt = { group = "com.google.mlkit", name = "genai-prompt", version.ref = "mlkitGenaiPrompt" }
+mlkit-genai-embedding = { group = "com.google.mlkit", name = "genai-embedding", version.ref = "mlkitGenaiEmbedding" }
 mlkit-text-recognition = { group = "com.google.mlkit", name = "text-recognition", version.ref = "mlkitTextRecognition" }
 mlkit-subject-segmentation = { group = "com.google.android.gms", name = "play-services-mlkit-subject-segmentation", version.ref = "mlkitSubjectSegmentation" }
 mlkit-barcode-scanning = { group = "com.google.mlkit", name = "barcode-scanning", version.ref = "mlkitBarcodeScanning" }
